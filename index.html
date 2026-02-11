@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>For My Valentine ❤️</title>
+  <style>
+    :root{
+      --bg1:#ff4d6d; --bg2:#ff85a1; --card: rgba(255,255,255,.14);
+      --border: rgba(255,255,255,.28); --text:#fff; --shadow: rgba(0,0,0,.25);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; min-height:100vh; color:var(--text);
+      font-family: ui-serif, Georgia, "Times New Roman", serif;
+      background: radial-gradient(1200px 600px at 20% 20%, rgba(255,255,255,.25), transparent 55%),
+                  linear-gradient(135deg,var(--bg1),var(--bg2));
+      display:flex; align-items:center; justify-content:center;
+      overflow:hidden;
+    }
+    .wrap{width:min(980px,92vw); padding:24px;}
+    .card{
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:24px;
+      box-shadow:0 24px 70px var(--shadow);
+      backdrop-filter: blur(10px);
+      overflow:hidden;
+    }
+    .top{
+      padding:28px 28px 10px;
+      display:flex; gap:22px; flex-wrap:wrap; align-items:center;
+    }
+    .title{
+      flex:1 1 340px;
+    }
+    h1{margin:0; font-size:clamp(30px,4vw,44px); letter-spacing:.5px;}
+    h2{margin:8px 0 0; font-weight:400; opacity:.95; font-size:clamp(16px,2.2vw,20px);}
+    .pillrow{margin-top:14px; display:flex; gap:10px; flex-wrap:wrap;}
+    .pill{
+      padding:8px 12px; border-radius:999px;
+      border:1px solid rgba(255,255,255,.35);
+      background:rgba(255,255,255,.12);
+      font-size:14px;
+    }
+    .pics{
+      display:flex; gap:12px; flex:0 0 auto; align-items:center;
+    }
+    .pic{
+      width:92px; height:92px; border-radius:18px;
+      border:1px solid rgba(255,255,255,.35);
+      overflow:hidden; background:rgba(255,255,255,.12);
+      box-shadow:0 14px 35px rgba(0,0,0,.18);
+    }
+    .pic img{width:100%; height:100%; object-fit:cover; display:block;}
+    .mid{
+      padding:18px 28px 28px;
+      display:grid; gap:18px;
+      grid-template-columns: 1.2fr .8fr;
+    }
+    @media (max-width: 860px){
+      .mid{grid-template-columns: 1fr;}
+      .pic{width:84px;height:84px}
+    }
+    .panel{
+      border:1px solid rgba(255,255,255,.28);
+      background:rgba(255,255,255,.10);
+      border-radius:20px;
+      padding:18px;
+    }
+    .bigheart{
+      font-size:54px; line-height:1; margin:2px 0 10px;
+      animation:pulse 1.4s infinite ease-in-out;
+      text-shadow:0 18px 40px rgba(0,0,0,.22);
+    }
+    @keyframes pulse{
+      0%{transform:scale(1)}
+      50%{transform:scale(1.18)}
+      100%{transform:scale(1)}
+    }
+    .note{
+      font-size:18px; line-height:1.7; margin:0;
+    }
+    .sig{margin-top:12px; opacity:.95; font-style:italic}
+    .btnrow{display:flex; gap:10px; flex-wrap:wrap; margin-top:14px}
+    button, a.btn{
+      appearance:none; border:none; cursor:pointer;
+      padding:12px 14px; border-radius:14px;
+      font-size:15px; font-weight:600;
+      background:rgba(255,255,255,.92); color:#b0002a;
+      box-shadow:0 18px 35px rgba(0,0,0,.18);
+    }
+    button.secondary, a.btn.secondary{
+      background:rgba(255,255,255,.12); color:#fff;
+      border:1px solid rgba(255,255,255,.35);
+      box-shadow:none;
+    }
+    .mini{
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+      font-size:14px; line-height:1.5; opacity:.95;
+    }
+    .line{height:1px; background:rgba(255,255,255,.25); margin:10px 0 12px;}
+    .count{
+      display:grid; grid-template-columns: repeat(4,1fr); gap:10px;
+    }
+    .box{
+      text-align:center; padding:12px 10px; border-radius:16px;
+      border:1px solid rgba(255,255,255,.28);
+      background:rgba(255,255,255,.10);
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+    }
+    .num{font-size:22px; font-weight:800;}
+    .lab{font-size:12px; opacity:.9;}
+    .hidden{display:none !important;}
+    .toast{
+      position:fixed; left:50%; bottom:18px; transform:translateX(-50%);
+      background:rgba(0,0,0,.25);
+      border:1px solid rgba(255,255,255,.22);
+      padding:12px 14px; border-radius:14px;
+      backdrop-filter: blur(8px);
+      max-width:min(560px, 92vw);
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+      font-size:14px;
+    }
+    .float{
+      position:absolute; inset:0; pointer-events:none;
+    }
+    .heart{
+      position:absolute;
+      font-size:18px;
+      opacity:.9;
+      animation: rise linear forwards;
+      text-shadow:0 10px 20px rgba(0,0,0,.25);
+    }
+    @keyframes rise{
+      from{transform:translateY(0) scale(.9); opacity:.9}
+      to{transform:translateY(-110vh) scale(1.4); opacity:0}
+    }
+    .footer{
+      padding:16px 28px 22px;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+      font-size:12px; opacity:.85;
+      display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap;
+      border-top:1px solid rgba(255,255,255,.18);
+    }
+    .linklike{color:#fff; opacity:.95; text-decoration:underline}
+  </style>
+</head>
+<body>
+  <div class="float" id="float"></div>
+
+  <div class="wrap">
+    <div class="card">
+      <div class="top">
+        <div class="title">
+          <h1>Neylan, will you be my Valentine? ❤️</h1>
+          <h2>A little page made just for you — Cenim</h2>
+          <div class="pillrow">
+            <div class="pill">💌 Private</div>
+            <div class="pill">✨ Handmade</div>
+            <div class="pill">📱 Works on phone</div>
+            <div class="pill" id="datePill">📅 Today</div>
+          </div>
+        </div>
+
+        <div class="pics" aria-label="Photos">
+          <div class="pic" title="Her photo">
+            <img src="her.jpg" alt="Her photo (add her.jpg)"/>
+          </div>
+          <div class="pic" title="Us together">
+            <img src="us.jpg" alt="Our photo (add us.jpg)"/>
+          </div>
+        </div>
+      </div>
+
+      <div class="mid">
+        <div class="panel">
+          <div class="bigheart">♥</div>
+          <p class="note" id="msg">
+            I don’t know how to explain it… but you made my world softer. If you ever doubt your worth, remember: you’re my favorite feeling. Happy Valentine’s Day ❤️
+          </p>
+          <div class="sig">— Always yours, <b>Cenim</b></div>
+
+          <div class="btnrow">
+            <button id="yesBtn">Yes 💖</button>
+            <button class="secondary" id="noBtn">No 🙈</button>
+            <button class="secondary" id="surpriseBtn">Open Surprise 🎁</button>
+            <button class="secondary" id="musicBtn">Play Music 🎵</button>
+          </div>
+
+          <div class="line"></div>
+          <div class="mini">
+            Tip: If you’re viewing this from email, open it in a browser for the full effect.
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="mini">
+            <b>Countdown to our next moment</b>
+            <div class="line"></div>
+            <div class="count" id="count">
+              <div class="box"><div class="num" id="d">0</div><div class="lab">Days</div></div>
+              <div class="box"><div class="num" id="h">0</div><div class="lab">Hours</div></div>
+              <div class="box"><div class="num" id="m">0</div><div class="lab">Minutes</div></div>
+              <div class="box"><div class="num" id="s">0</div><div class="lab">Seconds</div></div>
+            </div>
+          </div>
+
+          <div class="line"></div>
+
+          <div class="mini" id="surprise" class="hidden">
+            <b>Surprise Note 💝</b><br/>
+            I don’t want perfect. I want <b>you</b> — the real you.<br/>
+            If you say yes, I’ll make this year unforgettable.
+          </div>
+
+          <div id="surprisePanel" class="hidden">
+            <div class="mini">
+              <b>Surprise Note 💝</b><br/>
+              I don’t want perfect. I want <b>you</b> — the real you.<br/>
+              If you say yes, I’ll make this year unforgettable.
+            </div>
+          </div>
+
+          <div class="line"></div>
+
+          <div class="mini">
+            <b>Quick choices</b><br/>
+            ✅ If you click <b>Yes</b> → you’ll get a sweet message.<br/>
+            🙈 If you click <b>No</b> → the button will “run away” (playfully).<br/>
+            🎁 Surprise shows a hidden note.
+          </div>
+        </div>
+      </div>
+
+      <div class="footer">
+        <div>Made with ❤️ by <b>Cenim</b></div>
+        <div><span class="linklike" id="copyLink">Copy link text</span> • <span class="linklike" id="copyMsg">Copy message</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Optional local audio file: add "song.mp3" next to this HTML -->
+  <audio id="song" src="song.mp3" preload="auto"></audio>
+
+  <script>
+    // ====== PERSONALIZE HERE (minimal edits) ======
+    const HER_NAME = "Neylan";
+    const YOUR_NAME = "Cenim";
+    const YOUR_MESSAGE = `I don’t know how to explain it… but you made my world softer. If you ever doubt your worth, remember: you’re my favorite feeling. Happy Valentine’s Day ❤️`;
+
+    // Set a "next date" for countdown (change if you want)
+    // Example: new Date("2026-02-14T19:00:00")
+    const NEXT_MOMENT = new Date(Date.now() + 1000 * 60 * 60 * 24 * 3); // 3 days from now
+    // ============================================
+
+    // Inject text
+    document.title = `For ${HER_NAME} ❤️`;
+    document.querySelector("h1").textContent = `${HER_NAME}, will you be my Valentine? ❤️`;
+    document.querySelector("h2").textContent = `A little page made just for you — by ${YOUR_NAME}`;
+    document.getElementById("msg").textContent = YOUR_MESSAGE;
+
+    // Date pill
+    const now = new Date();
+    const pretty = now.toLocaleDateString(undefined, { weekday:"long", year:"numeric", month:"long", day:"numeric" });
+    document.getElementById("datePill").textContent = `📅 ${pretty}`;
+
+    // Floating hearts
+    const float = document.getElementById("float");
+    function spawnHeart(){
+      const h = document.createElement("div");
+      h.className = "heart";
+      h.textContent = Math.random() > 0.25 ? "♥" : "💗";
+      h.style.left = Math.random() * 100 + "vw";
+      h.style.bottom = "-20px";
+      h.style.animationDuration = (4 + Math.random() * 4) + "s";
+      h.style.fontSize = (14 + Math.random() * 22) + "px";
+      float.appendChild(h);
+      setTimeout(()=>h.remove(), 9000);
+    }
+    setInterval(spawnHeart, 240);
+
+    // Toast helper
+    let toastEl;
+    function toast(msg){
+      if(toastEl) toastEl.remove();
+      toastEl = document.createElement("div");
+      toastEl.className = "toast";
+      toastEl.textContent = msg;
+      document.body.appendChild(toastEl);
+      setTimeout(()=>{ if(toastEl) toastEl.remove(); }, 3500);
+    }
+
+    // Countdown
+    function tick(){
+      const diff = Math.max(0, NEXT_MOMENT - new Date());
+      const d = Math.floor(diff / (1000*60*60*24));
+      const h = Math.floor(diff / (1000*60*60)) % 24;
+      const m = Math.floor(diff / (1000*60)) % 60;
+      const s = Math.floor(diff / 1000) % 60;
+      document.getElementById("d").textContent = d;
+      document.getElementById("h").textContent = h;
+      document.getElementById("m").textContent = m;
+      document.getElementById("s").textContent = s;
+    }
+    tick(); setInterval(tick, 1000);
+
+    // Buttons
+    document.getElementById("yesBtn").addEventListener("click", ()=>{
+      toast(`Yesss! 💖 I’m the luckiest. I’ll plan something special, ${HER_NAME}.`);
+      for(let i=0;i<35;i++) setTimeout(spawnHeart, i*25);
+    });
+
+    const noBtn = document.getElementById("noBtn");
+    noBtn.addEventListener("mouseenter", ()=>{
+      // Playful “run away”
+      const x = (Math.random()*60 - 30);
+      const y = (Math.random()*30 - 15);
+      noBtn.style.transform = `translate(${x}px, ${y}px)`;
+    });
+    noBtn.addEventListener("click", ()=>{
+      toast(`No is not accepted 😌 Try again, ${HER_NAME} 🙈`);
+    });
+
+    document.getElementById("surpriseBtn").addEventListener("click", ()=>{
+      document.getElementById("surprisePanel").classList.toggle("hidden");
+      toast("Surprise opened 🎁");
+    });
+
+    const song = document.getElementById("song");
+    const musicBtn = document.getElementById("musicBtn");
+    let playing = false;
+    musicBtn.addEventListener("click", async ()=>{
+      try{
+        if(!playing){
+          await song.play();
+          playing = true;
+          musicBtn.textContent = "Pause Music ⏸️";
+          toast("Music on 🎵 (Add song.mp3 for your own song)");
+        }else{
+          song.pause();
+          playing = false;
+          musicBtn.textContent = "Play Music 🎵";
+          toast("Music paused ⏸️");
+        }
+      }catch(e){
+        toast("Music couldn’t play (browser blocked it). Add song.mp3 and tap again.");
+      }
+    });
+
+    // Copy helpers
+    document.getElementById("copyLink").addEventListener("click", async ()=>{
+      const txt = "Open my Valentine page ❤️";
+      try{ await navigator.clipboard.writeText(txt); toast("Copied! Paste in email."); }
+      catch{ toast("Copy blocked. Select and copy manually."); }
+    });
+    document.getElementById("copyMsg").addEventListener("click", async ()=>{
+      try{ await navigator.clipboard.writeText(YOUR_MESSAGE); toast("Message copied ❤️"); }
+      catch{ toast("Copy blocked. Select and copy manually."); }
+    });
+  </script>
+</body>
+</html>
